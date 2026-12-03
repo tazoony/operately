@@ -69,6 +69,12 @@ defmodule OperatelyWeb.Api.Types do
     decode_with: &OperatelyWeb.Api.Types.Json.decode/1
   )
 
+  object :plugin_info do
+    field :id, :string, null: false
+    field :name, :string, null: false
+    field :enabled, :boolean, null: false
+  end
+
   object :api_token, for: Operately.People.ApiToken do
     field :id, :id
     field :read_only, :boolean, null: false

@@ -198,6 +198,8 @@ export namespace GoalPage {
     richTextHandlers: RichTextHandlers;
     localDraftKeyBase?: string;
     formattedTimePreferences: FormattedTimePreferences;
+    /** Optional plugin contributions rendered in the goal sidebar. */
+    pluginSidebar?: React.ReactNode;
   }
 
   export type Props = CommonProps & SpaceProps;

@@ -49,6 +49,7 @@ export function Page() {
       manageAdminsPath={paths.companyManageAdminsPath()}
       trustedDomainsPath={paths.companyAdminManageTrustedDomainsPath()}
       exportPath={paths.companyExportPath()}
+      pluginsPath={paths.companyPluginsPath()}
       onDeleteCompany={onDeleteCompany}
     />
   );

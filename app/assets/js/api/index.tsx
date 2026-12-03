@@ -2119,6 +2119,12 @@ export interface PersonPermissions {
   canEditProfile: boolean | null;
 }
 
+export interface PluginInfo {
+  id: string;
+  name: string;
+  enabled: boolean;
+}
+
 export interface ProductRelease {
   __typename: "product_release";
   id: string;
@@ -3447,26 +3453,26 @@ export type RichTextResourceType =
   | "task"
   | "project"
   | "goal"
+  | "goal_check_in"
+  | "kpi"
   | "milestone"
   | "document"
-  | "kpi"
+  | "project_check_in"
+  | "project_retrospective"
   | "space_discussion"
   | "project_discussion"
   | "goal_discussion"
-  | "project_check_in"
-  | "goal_check_in"
-  | "project_retrospective"
   | "message"
   | "comment"
   | "person"
   | "project_template"
+  | "template_task"
+  | "template_milestone"
   | "template_discussion"
+  | "template_comment"
   | "template_document"
   | "template_file"
-  | "template_link"
-  | "template_comment"
-  | "template_milestone"
-  | "template_task";
+  | "template_link";
 
 export type SearchMatchedField = "title" | "name" | "content" | "description" | "message";
 
@@ -4221,6 +4227,21 @@ export interface PeopleSearchInput {
 
 export interface PeopleSearchResult {
   people: Person[];
+}
+
+export interface PluginsContributionsInput {
+  slot: string;
+  resourceId?: Id | null;
+}
+
+export interface PluginsContributionsResult {
+  contributions: Json;
+}
+
+export interface PluginsListInput {}
+
+export interface PluginsListResult {
+  plugins: PluginInfo[];
 }
 
 export interface ProductReleasesGetLatestInput {}
@@ -6127,6 +6148,27 @@ export interface PeopleUpdateThemeResult {
   success: boolean;
 }
 
+export interface PluginsRunCommandInput {
+  pluginId: string;
+  commandId: string;
+  resourceType: string;
+  resourceId: Id;
+  params?: Json | null;
+}
+
+export interface PluginsRunCommandResult {
+  contributions?: Json | null;
+}
+
+export interface PluginsSetEnabledInput {
+  pluginId: string;
+  enabled: boolean;
+}
+
+export interface PluginsSetEnabledResult {
+  plugin: PluginInfo;
+}
+
 export interface ProductReleasesDismissInput {
   id: string;
 }
@@ -7819,6 +7861,18 @@ class ApiNamespaceResourceHubs {
   }
 }
 
+class ApiNamespacePlugins {
+  constructor(private client: ApiClient) {}
+
+  async runCommand(input: PluginsRunCommandInput): Promise<PluginsRunCommandResult> {
+    return this.client.post("/plugins/run_command", input);
+  }
+
+  async setEnabled(input: PluginsSetEnabledInput): Promise<PluginsSetEnabledResult> {
+    return this.client.post("/plugins/set_enabled", input);
+  }
+}
+
 class ApiNamespaceComments {
   constructor(private client: ApiClient) {}
 
@@ -8668,6 +8722,7 @@ export class ApiClient {
   public apiNamespaceLinks: ApiNamespaceLinks;
   public apiNamespaceDocuments: ApiNamespaceDocuments;
   public apiNamespaceResourceHubs: ApiNamespaceResourceHubs;
+  public apiNamespacePlugins: ApiNamespacePlugins;
   public apiNamespaceComments: ApiNamespaceComments;
   public apiNamespaceCompanies: ApiNamespaceCompanies;
   public apiNamespacePeople: ApiNamespacePeople;
@@ -8700,6 +8755,7 @@ export class ApiClient {
     this.apiNamespaceLinks = new ApiNamespaceLinks(this);
     this.apiNamespaceDocuments = new ApiNamespaceDocuments(this);
     this.apiNamespaceResourceHubs = new ApiNamespaceResourceHubs(this);
+    this.apiNamespacePlugins = new ApiNamespacePlugins(this);
     this.apiNamespaceComments = new ApiNamespaceComments(this);
     this.apiNamespaceCompanies = new ApiNamespaceCompanies(this);
     this.apiNamespacePeople = new ApiNamespacePeople(this);
@@ -10567,6 +10623,57 @@ export default {
     renameMutationOptions: () =>
       mutationOptions({
         mutationFn: (input: ResourceHubsRenameInput) => defaultApiClient.apiNamespaceResourceHubs.rename(input),
+      }),
+  },
+
+  plugins: {
+    contributionsQueryKeyPrefix: () => buildApiQueryKeyPrefix(defaultApiClient, "/plugins/contributions"),
+    contributionsQueryKey: (input: PluginsContributionsInput) =>
+      buildApiQueryKey(defaultApiClient, "/plugins/contributions", input),
+    contributionsQueryOptions: (input: PluginsContributionsInput) =>
+      buildApiQueryOptions<PluginsContributionsInput, PluginsContributionsResult>(
+        defaultApiClient,
+        "/plugins/contributions",
+        input,
+      ),
+    contributionsQuery: (input: PluginsContributionsInput) =>
+      queryClient.query({
+        ...buildApiQueryOptions<PluginsContributionsInput, PluginsContributionsResult>(
+          defaultApiClient,
+          "/plugins/contributions",
+          input,
+        ),
+        staleTime: Infinity,
+      }),
+
+    listQueryKeyPrefix: () => buildApiQueryKeyPrefix(defaultApiClient, "/plugins/list"),
+    listQueryKey: (input: PluginsListInput) => buildApiQueryKey(defaultApiClient, "/plugins/list", input),
+    listQueryOptions: (input: PluginsListInput) =>
+      buildApiQueryOptions<PluginsListInput, PluginsListResult>(defaultApiClient, "/plugins/list", input),
+    listQuery: (input: PluginsListInput) =>
+      queryClient.query({
+        ...buildApiQueryOptions<PluginsListInput, PluginsListResult>(defaultApiClient, "/plugins/list", input),
+        staleTime: Infinity,
+      }),
+
+    runCommand: (input: PluginsRunCommandInput) => defaultApiClient.apiNamespacePlugins.runCommand(input),
+    useRunCommand: () =>
+      useMutation<PluginsRunCommandInput, PluginsRunCommandResult>((input) =>
+        defaultApiClient.apiNamespacePlugins.runCommand(input),
+      ),
+    runCommandMutationOptions: () =>
+      mutationOptions({
+        mutationFn: (input: PluginsRunCommandInput) => defaultApiClient.apiNamespacePlugins.runCommand(input),
+      }),
+
+    setEnabled: (input: PluginsSetEnabledInput) => defaultApiClient.apiNamespacePlugins.setEnabled(input),
+    useSetEnabled: () =>
+      useMutation<PluginsSetEnabledInput, PluginsSetEnabledResult>((input) =>
+        defaultApiClient.apiNamespacePlugins.setEnabled(input),
+      ),
+    setEnabledMutationOptions: () =>
+      mutationOptions({
+        mutationFn: (input: PluginsSetEnabledInput) => defaultApiClient.apiNamespacePlugins.setEnabled(input),
       }),
   },
 

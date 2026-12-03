@@ -19,6 +19,7 @@ import { assertPresent } from "../../utils/assertions";
 
 import { Feed, useFeedItemsQuery } from "@/features/Feed";
 import { useMe } from "@/contexts/CurrentCompanyContext";
+import { ConnectedPluginSlot } from "@/features/plugins/ConnectedPluginSlot";
 import { useRichTextHandlers } from "@/hooks/useRichTextHandlers";
 import { useFormattedTimePreferences } from "@/hooks/useFormattedTimePreferences";
 import {
@@ -300,6 +301,7 @@ function Page() {
 
     activityFeed: <GoalFeedItems goalId={goal.id} />,
     formattedTimePreferences,
+    pluginSidebar: <ConnectedPluginSlot slot="sidebar:goal" resourceId={goal.id!} resourceType="goal" pluginId="demo" />,
   };
 
   return <GoalPage key={goal.id} {...props} />;

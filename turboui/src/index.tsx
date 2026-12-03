@@ -55,6 +55,18 @@ import RichContent from "./RichContent";
 
 export { ConfirmByTypingModal } from "./ConfirmByTypingModal";
 export { PageSection } from "./PageSection";
+export { PluginSlot, PluginLinks } from "./PluginSlot";
+export type {
+  PluginBadge,
+  PluginBadgeTone,
+  PluginBlock,
+  PluginCommand,
+  PluginLink,
+  PluginSection,
+  PluginSlotProps,
+  PluginText,
+  PluginTextField,
+} from "./PluginSlot";
 export { AccountPage } from "./AccountPage";
 export { AccountApiTokensPage } from "./AccountApiTokensPage";
 export { AccountMcpConnectionsPage } from "./AccountMcpConnectionsPage";

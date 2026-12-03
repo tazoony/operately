@@ -43,6 +43,7 @@ export namespace CompanyAdminPage {
     manageAdminsPath: string;
     trustedDomainsPath: string;
     exportPath: string;
+    pluginsPath: string;
 
     onDeleteCompany: () => Promise<void>;
   }
@@ -127,6 +128,7 @@ function AdminsMenu(props: CompanyAdminPage.Props) {
           icon={IconLetterCase}
           title={t("Rename the company")}
         />
+        <OptionsMenuItem linkTo={props.pluginsPath} icon={IconFileText} title={t("Plugins")} />
       </div>
     </PageSection>
   );

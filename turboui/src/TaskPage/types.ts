@@ -1,3 +1,4 @@
+import type React from "react";
 import type { TaskBoardSummary, TaskStatus } from "../ApiTypes";
 import { Status } from "../TaskBoard/types";
 import { RichTextHandlers } from "../RichContent/types";
@@ -136,6 +137,9 @@ export namespace TaskPage {
     onRemoveReaction?: (commentId: string, reactionId: string) => void | Promise<void>;
     timelineFilters?: TimelineFilters;
     formattedTimePreferences: FormattedTimePreferences;
+
+    /** Optional plugin contributions rendered in the task sidebar. */
+    pluginSidebar?: React.ReactNode;
   };
 
   export type Props =
@@ -197,6 +201,7 @@ export namespace TaskPage {
     | "onRemoveReaction"
     | "timelineFilters"
     | "formattedTimePreferences"
+    | "pluginSidebar"
   >;
 
   export type ContentProps =

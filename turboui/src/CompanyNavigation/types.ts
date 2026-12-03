@@ -39,6 +39,11 @@ export interface CompanyNavigationLinks {
   accountMcpConnections: string;
 }
 
+export interface CompanyNavigationPluginLink {
+  label: string;
+  url: string;
+}
+
 export interface CompanyNavigationProps {
   companyName: string;
   companyCount?: number;
@@ -62,4 +67,6 @@ export interface CompanyNavigationProps {
   search: GlobalSearch.SearchFn;
   onNavigate: (link: string) => void;
   fullTextSearchPath?: (query: string) => string;
+  pluginTopNavLinks?: CompanyNavigationPluginLink[];
+  pluginAccountMenuLinks?: CompanyNavigationPluginLink[];
 }

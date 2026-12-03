@@ -9,6 +9,7 @@ import {
   IconBriefcase,
   IconBuildingEstate,
   IconCircleKey,
+  IconCode,
   IconCoffee,
   IconDoorExit,
   IconHome2,
@@ -55,14 +56,8 @@ export function CompanyNavigation(props: CompanyNavigation.Props) {
   return <DesktopNavigation {...props} />;
 }
 
-function MobileNavigation({
-  companyName,
-  companyCount,
-  isSiteAdmin,
-  links,
-  onLogOut,
-  workMapV2Enabled,
-}: CompanyNavigation.Props) {
+function MobileNavigation(props: CompanyNavigation.Props) {
+  const { companyName, companyCount, isSiteAdmin, links, onLogOut, workMapV2Enabled } = props;
   const { t } = useTranslation();
   const [open, setOpen] = React.useState(false);
   const headerRef = React.useRef<HTMLDivElement>(null);
@@ -138,6 +133,18 @@ function MobileNavigation({
           <MobileSectionLink to={links.account} icon={IconUser}>
             {t("Account")}
           </MobileSectionLink>
+
+          {(props.pluginTopNavLinks ?? []).map((link) => (
+            <MobileSectionLink key={`${link.url}-${link.label}`} to={link.url} icon={IconBriefcase}>
+              {link.label}
+            </MobileSectionLink>
+          ))}
+
+          {(props.pluginAccountMenuLinks ?? []).map((link) => (
+            <MobileSectionLink key={`account-${link.url}-${link.label}`} to={link.url} icon={IconCode}>
+              {link.label}
+            </MobileSectionLink>
+          ))}
 
           <MobileSectionLink to={links.companyAdmin} icon={IconCircleKey}>
             {t("Company Admin")}
@@ -237,6 +244,12 @@ function DesktopNavigation(props: CompanyNavigationProps) {
             <SectionLink to={links.profile} icon={IconBriefcase}>
               {t("My work")}
             </SectionLink>
+
+            {(props.pluginTopNavLinks ?? []).map((link) => (
+              <SectionLink key={`${link.url}-${link.label}`} to={link.url} icon={IconBriefcase}>
+                {link.label}
+              </SectionLink>
+            ))}
           </div>
 
           <div className="border-l border-surface-outline pl-4">
@@ -259,7 +272,7 @@ function DesktopNavigation(props: CompanyNavigationProps) {
             onOpenKeyboardShortcuts={props.onOpenKeyboardShortcuts}
           />
           <Bell path={links.notifications} unreadCount={props.unreadNotificationCount} />
-          <User me={props.me} links={links} onLogOut={props.onLogOut} />
+          <User me={props.me} links={links} onLogOut={props.onLogOut} pluginLinks={props.pluginAccountMenuLinks} />
         </div>
       </div>
     </div>

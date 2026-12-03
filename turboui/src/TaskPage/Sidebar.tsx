@@ -23,6 +23,7 @@ export function Sidebar(props: TaskPage.ContentState) {
       <Reminders {...props} />
       <Assignees {...props} />
       <Milestone {...props} />
+      {props.pluginSidebar}
       <CreatedBy {...props} />
       <Subscription {...props} />
       <Actions {...props} />

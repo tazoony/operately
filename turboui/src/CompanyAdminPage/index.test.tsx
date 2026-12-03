@@ -27,6 +27,8 @@ const props: CompanyAdminPage.Props = {
   manageAdminsPath: "/admins",
   trustedDomainsPath: "/domains",
   exportPath: "/export",
+  pluginsPath: "/plugins",
+
   onDeleteCompany: jest.fn(),
 };
 

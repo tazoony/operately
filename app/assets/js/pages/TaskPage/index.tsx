@@ -23,6 +23,7 @@ import { useFormattedTimePreferences } from "@/hooks/useFormattedTimePreferences
 import { useMilestones } from "@/models/milestones/useMilestones";
 import { useSubscription } from "@/models/subscriptions";
 import { StatusSelector } from "turboui";
+import { ConnectedPluginSlot } from "@/features/plugins/ConnectedPluginSlot";
 import { loader, useLoadedData, useRefresh } from "./loader";
 
 export default { name: "TaskPage", loader, Page } as PageModule;
@@ -275,6 +276,7 @@ function Page() {
     richTextHandlers,
     localDraftKeyBase: `task:${task.id}`,
     formattedTimePreferences,
+    pluginSidebar: <ConnectedPluginSlot slot="sidebar:task" resourceId={task.id!} resourceType="task" pluginId="demo" />,
   };
 
   return <TaskPage key={task.id} {...props} />;

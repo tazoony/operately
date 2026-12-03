@@ -25,6 +25,8 @@ interface Tab {
   count?: number;
   hidden?: boolean;
   testId?: string;
+  /** Absolute path for external/plugin tabs; overrides the default ?tab= query link. */
+  to?: string;
 }
 
 interface TabsConfig {
@@ -93,15 +95,17 @@ function TabItem({
   urlPath?: string;
   onChange?: (id: string) => void;
 }) {
-  const tabPath = useTabPath(tab.id, urlPath);
+  const queryTabPath = useTabPath(tab.id, urlPath);
+  const tabPath = tab.to || queryTabPath;
   const testId = `tab-${(tab.testId ?? tab.label).toLowerCase()}`;
+  const isActive = !tab.to && activeTab === tab.id;
 
   const labelClass = classNames(
     "flex items-center gap-1 px-1 py-1.5 text-sm relative -mb-px font-medium sm:px-1.5 sm:-mx-1.5",
     {
-      "text-white rounded-t": activeTab === tab.id,
-      "text-content-dimmed hover:text-content-base": activeTab !== tab.id,
-      "hover:bg-surface-dimmed rounded-lg": activeTab !== tab.id,
+      "text-white rounded-t": isActive,
+      "text-content-dimmed hover:text-content-base": !isActive,
+      "hover:bg-surface-dimmed rounded-lg": !isActive,
     },
   );
 
@@ -115,12 +119,12 @@ function TabItem({
 
   return (
     <div className="relative pb-1.5">
-      {onChange ? (
+      {onChange && !tab.to ? (
         <button
           type="button"
           className={labelClass}
           onClick={() => onChange(tab.id)}
-          aria-pressed={activeTab === tab.id}
+          aria-pressed={isActive}
           data-test-id={testId}
         >
           {content}
@@ -131,7 +135,7 @@ function TabItem({
         </DivLink>
       )}
 
-      <TabUnderline isActive={activeTab === tab.id} />
+      <TabUnderline isActive={isActive} />
     </div>
   );
 }

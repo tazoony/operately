@@ -41,10 +41,14 @@ jest.mock("@/routes/useCompanyLoaderData", () => ({
 }));
 jest.mock("@/contexts/CurrentCompanyContext", () => ({ useMe: () => ({ id: "person-1" }) }));
 jest.mock("./useGlobalSearch", () => ({ useGlobalSearchHandler: jest.fn(), companySearchPathBuilder: jest.fn() }));
+jest.mock("@/features/plugins/ConnectedPluginSlot", () => ({
+  usePluginLinkContributions: () => [],
+}));
 jest.mock("@/routes/paths", () => ({
   Paths: { lobbyPath: () => "/lobby", newCompanyPath: () => "/new" },
   usePaths: () => new Proxy({}, { get: () => () => "/path" }),
 }));
+
 
 function renderNavigation() {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;

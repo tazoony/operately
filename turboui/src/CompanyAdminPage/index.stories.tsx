@@ -38,6 +38,8 @@ const baseProps: CompanyAdminPage.Props = {
   manageAdminsPath: "#",
   trustedDomainsPath: "#",
   exportPath: "#",
+  pluginsPath: "#",
+
   onDeleteCompany: async () => {
     console.log("Delete company confirmed");
   },

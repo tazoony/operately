@@ -10,6 +10,7 @@ import Config
 config :operately,
   ecto_repos: [Operately.Repo],
   generators: [binary_id: true],
+  plugins: [OperatelyDemo],
   mcp_oauth_clients: [],
   mcp_cimd_fetch_timeout_ms: 5_000,
   mcp_cimd_max_response_bytes: 32_768,

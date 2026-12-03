@@ -26,8 +26,12 @@ defmodule Operately.MixProject do
   end
 
   # Specifies which paths to compile per environment.
-  defp elixirc_paths(:test), do: ["lib", "test/support", "test/operately_web/api", "ee/lib", "ee/test"]
-  defp elixirc_paths(_), do: ["lib", "ee/lib"]
+  defp elixirc_paths(:test), do: ["lib", "test/support", "test/operately_web/api", "ee/lib", "ee/test"] ++ plugin_paths()
+  defp elixirc_paths(_), do: ["lib", "ee/lib"] ++ plugin_paths()
+
+  defp plugin_paths do
+    [Path.expand("../plugins/demo/lib", __DIR__)]
+  end
 
   # Specifies your project dependencies.
   #

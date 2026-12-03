@@ -241,6 +241,10 @@ export namespace ProjectPage {
       onSave: (values: SaveProjectAsTemplateModal.Values) => Promise<SaveProjectAsTemplateModal.Result>;
       onSuccess?: () => void;
     };
+    /** Optional plugin contributions rendered in the project overview sidebar. */
+    pluginSidebar?: React.ReactNode;
+    /** Optional plugin tabs shown next to the native project tabs. */
+    pluginTabs?: { id: string; label: string; href?: string }[];
   }
 
   export type Props = CommonProps & SpaceProps;
@@ -290,6 +294,7 @@ export function ProjectPage(props: ProjectPage.Props) {
     defaultTab: "overview",
     childrenCount: state.childrenCount,
     showDocsAndFiles: Boolean(state.docsAndFiles || state.docsAndFilesAvailable),
+    pluginTabs: state.pluginTabs,
   });
   const activeTab =
     !state.docsAndFiles && !state.docsAndFilesAvailable && tabs.active === "docs-and-files" ? "overview" : tabs.active;

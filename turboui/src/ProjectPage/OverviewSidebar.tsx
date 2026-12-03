@@ -46,6 +46,10 @@ export function OverviewSidebar(props: ProjectPage.State) {
 
       <SidebarNotificationSection {...props.subscriptions} className="pt-6 mt-6 border-t border-surface-outline" />
 
+      {props.pluginSidebar ? (
+        <div className="pt-6 mt-6 border-t border-surface-outline space-y-6">{props.pluginSidebar}</div>
+      ) : null}
+
       {!props.preview && (
         <div className="pt-6 mt-6 border-t border-surface-outline">
           <Actions {...props} />

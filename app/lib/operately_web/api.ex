@@ -293,6 +293,14 @@ defmodule OperatelyWeb.Api do
         mutation(:update, OperatelyWeb.Api.Comments.Update)
       end
 
+      @doc "Company plugin contributions, commands, and administration"
+      namespace(:plugins) do
+        query(:contributions, OperatelyWeb.Api.Plugins.Contributions)
+        query(:list, OperatelyWeb.Api.Plugins.List)
+        mutation(:run_command, OperatelyWeb.Api.Plugins.RunCommand)
+        mutation(:set_enabled, OperatelyWeb.Api.Plugins.SetEnabled)
+      end
+
       @doc "Add or remove emoji reactions to content"
       namespace(:reactions) do
         mutation(:create, OperatelyWeb.Api.Reactions.Create)

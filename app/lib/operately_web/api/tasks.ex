@@ -495,6 +495,7 @@ defmodule OperatelyWeb.Api.Tasks do
       |> Steps.commit()
       |> Steps.broadcast_project_update()
       |> Steps.broadcast_review_count_update()
+      |> Steps.notify_plugins_task_created()
       |> Steps.respond(fn changes ->
         %{
           task: OperatelyWeb.Api.Serializer.serialize(changes.task, level: :full),
@@ -527,6 +528,7 @@ defmodule OperatelyWeb.Api.Tasks do
       |> Steps.commit()
       |> Steps.broadcast_project_update()
       |> Steps.broadcast_review_count_update()
+      |> Steps.notify_plugins_task_created()
       |> Steps.respond(fn changes ->
         %{
           task: OperatelyWeb.Api.Serializer.serialize(changes.task, level: :full),
@@ -1182,6 +1184,35 @@ defmodule OperatelyWeb.Api.Tasks do
 
       result
     end
+
+    def notify_plugins_task_created(result) do
+      case result do
+        {:ok, changes} ->
+          task = changes[:task]
+          company_id = plugin_company_id(changes)
+
+          if task && company_id do
+            ctx =
+              Operately.Plugins.build_context(%{
+                company_id: company_id,
+                task: task,
+                resource: task,
+                resource_type: "task"
+              })
+
+            Operately.Plugins.do_action(:task_created, ctx)
+          end
+
+        _result ->
+          :ok
+      end
+
+      result
+    end
+
+    defp plugin_company_id(%{project: %{company_id: company_id}}), do: company_id
+    defp plugin_company_id(%{space: %{company_id: company_id}}), do: company_id
+    defp plugin_company_id(_), do: nil
 
     defp broadcast(task = %Operately.Tasks.Task{}) do
       Enum.each(task.assigned_people, fn person ->

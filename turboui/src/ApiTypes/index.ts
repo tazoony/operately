@@ -2023,6 +2023,12 @@ export interface PersonPermissions {
   canEditProfile: boolean | null;
 }
 
+export interface PluginInfo {
+  id: string;
+  name: string;
+  enabled: boolean;
+}
+
 export interface ProductRelease {
   __typename: "product_release";
   id: string;
@@ -3351,26 +3357,26 @@ export type RichTextResourceType =
   | "task"
   | "project"
   | "goal"
+  | "goal_check_in"
+  | "kpi"
   | "milestone"
   | "document"
-  | "kpi"
+  | "project_check_in"
+  | "project_retrospective"
   | "space_discussion"
   | "project_discussion"
   | "goal_discussion"
-  | "project_check_in"
-  | "goal_check_in"
-  | "project_retrospective"
   | "message"
   | "comment"
   | "person"
   | "project_template"
+  | "template_task"
+  | "template_milestone"
   | "template_discussion"
+  | "template_comment"
   | "template_document"
   | "template_file"
-  | "template_link"
-  | "template_comment"
-  | "template_milestone"
-  | "template_task";
+  | "template_link";
 
 export type SearchMatchedField = "title" | "name" | "content" | "description" | "message";
 

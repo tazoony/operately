@@ -4,6 +4,7 @@ import { contactUsLink } from "./contactUsLink";
 import * as React from "react";
 
 import { CompanyNavigation } from "turboui";
+import { usePluginLinkContributions } from "@/features/plugins/ConnectedPluginSlot";
 
 import { logOutAndRedirect } from "@/routes/auth";
 import { Outlet, useNavigate } from "react-router";
@@ -75,6 +76,8 @@ function Navigation({
   useReviewRefreshSignal(refetchReviewCount);
   const search = useGlobalSearchHandler();
   const fullTextSearchPath = companySearchPathBuilder(paths);
+  const pluginTopNavLinks = usePluginLinkContributions("top_nav");
+  const pluginAccountMenuLinks = usePluginLinkContributions("account_menu");
 
   const props: CompanyNavigation.Props = {
     companyName: company.name,
@@ -127,6 +130,8 @@ function Navigation({
     fullTextSearchPath,
     showCurrentVersion: window.appConfig.updateBadgeEnabled !== false,
     availableUpdate: toAvailableUpdate(productRelease, window.appConfig.releaseVersion),
+    pluginTopNavLinks,
+    pluginAccountMenuLinks,
   };
 
   return <CompanyNavigation {...props} />;

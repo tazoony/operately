@@ -28,6 +28,8 @@ import { parseContextualDate, serializeContextualDate } from "../../models/conte
 import { useRichTextHandlers } from "@/hooks/useRichTextHandlers";
 import { useFormattedTimePreferences } from "@/hooks/useFormattedTimePreferences";
 import { useMe } from "@/contexts/CurrentCompanyContext";
+import { ConnectedPluginSlot } from "@/features/plugins/ConnectedPluginSlot";
+import { usePluginProjectTabs } from "@/features/plugins/usePluginTabs";
 import i18n, { translationText } from "@/i18n";
 import {
   useAddFileWidgetProps,
@@ -62,6 +64,7 @@ function LoadedPage() {
 
   const content = useProjectContentQueries({ checkInsInput, discussionsInput, tasksInput });
   const { checkIns, discussions, backendTasks } = content;
+  const pluginTabs = usePluginProjectTabs(project.id);
 
   const refresh = React.useCallback(async () => {
     await Promise.all([refreshCore(), content.refresh(), docs.refresh()]);
@@ -491,6 +494,10 @@ function LoadedPage() {
     subscriptions,
     docsAndFiles: projectDocsAndFilesProps,
     formattedTimePreferences,
+    pluginSidebar: (
+      <ConnectedPluginSlot slot="sidebar:project" resourceId={project.id!} resourceType="project" pluginId="demo" />
+    ),
+    pluginTabs,
   };
 
   return <ProjectPage {...props} />;

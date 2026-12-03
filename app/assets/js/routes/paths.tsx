@@ -179,6 +179,14 @@ export class Paths {
     return this.createCompanyPath(["admin", "export-company"]);
   }
 
+  companyPluginsPath() {
+    return this.createCompanyPath(["admin", "plugins"]);
+  }
+
+  pluginPath(pluginId: string) {
+    return this.createCompanyPath(["plugins", pluginId]);
+  }
+
   companyManagePeoplePath() {
     return this.createCompanyPath(["admin", "manage-people"]);
   }

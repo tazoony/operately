@@ -25,6 +25,7 @@ import CompanyBillingPlanSelectionPage from "./CompanyBillingPlanSelectionPage";
 import CompanyExportPage from "./CompanyExportPage";
 import CompanyImportPage from "./CompanyImportPage";
 import CompanyPermissionsPage from "./CompanyPermissionsPage";
+import CompanyPluginsPage from "./CompanyPluginsPage";
 import CompanyRenamePage from "./CompanyRenamePage";
 import CompanyWorkMapPage from "./CompanyWorkMapPage";
 import CuratedTemplateEntryPage from "./CuratedTemplateEntryPage";
@@ -62,6 +63,7 @@ import NotFoundPage from "./NotFoundPage";
 import NotificationsPage from "./NotificationsPage";
 import PeopleOrgChartPage from "./PeopleOrgChartPage";
 import PeoplePage from "./PeoplePage";
+import PluginPage from "./PluginPage";
 import ProfileEditPage from "./ProfileEditPage";
 import ProfilePage from "./ProfilePage";
 import ProjectActivityPage from "./ProjectActivityPage";
@@ -154,6 +156,7 @@ export default {
   CompanyExportPage,
   CompanyImportPage,
   CompanyPermissionsPage,
+  CompanyPluginsPage,
   CompanyRenamePage,
   CompanyWorkMapPage,
   CuratedTemplateEntryPage,
@@ -191,6 +194,7 @@ export default {
   NotificationsPage,
   PeopleOrgChartPage,
   PeoplePage,
+  PluginPage,
   ProfileEditPage,
   ProfilePage,
   ProjectActivityPage,

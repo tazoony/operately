@@ -12,6 +12,7 @@ defmodule Operately.Application do
       Operately.Repo,
       Operately.Mcp.RateLimit,
       Operately.ProductReleases.Cache,
+      Operately.Plugins.Registry,
       {Oban, Application.fetch_env!(:operately, Oban)},
       {Finch, name: Operately.Finch},
       {Phoenix.PubSub,

@@ -12,16 +12,18 @@ import {
   IconUserCircle,
 } from "../icons";
 import { Menu, MenuActionItem, MenuLinkItem } from "../Menu";
-import { CompanyNavigationLinks, CompanyNavigationPerson } from "./types";
+import { CompanyNavigationLinks, CompanyNavigationPerson, CompanyNavigationPluginLink } from "./types";
 
 export function User({
   me,
   links,
   onLogOut,
+  pluginLinks = [],
 }: {
   me: CompanyNavigationPerson;
   links: CompanyNavigationLinks;
   onLogOut: () => void;
+  pluginLinks?: CompanyNavigationPluginLink[];
 }) {
   const { t } = useTranslation();
 
@@ -64,6 +66,11 @@ export function User({
       <MenuLinkItem icon={IconRobotFace} to={links.accountMcpConnections} testId="mcp-connections-link">
         {t("MCP Connections")}
       </MenuLinkItem>
+      {pluginLinks.map((link) => (
+        <MenuLinkItem key={`${link.url}-${link.label}`} icon={IconCode} to={link.url}>
+          {link.label}
+        </MenuLinkItem>
+      ))}
       <MenuActionItem icon={IconDoorExit} onClick={onLogOut} testId="log-out-button">
         {t("Sign Out")}
       </MenuActionItem>

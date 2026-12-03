@@ -381,6 +381,10 @@ defmodule OperatelyWeb.Paths do
     create_path([company_id(company), "admin"])
   end
 
+  def plugin_path(company = %Company{}, plugin_id) when is_binary(plugin_id) do
+    create_path([company_id(company), "plugins", plugin_id])
+  end
+
   def company_billing_path(company = %Company{}) do
     create_path([company_id(company), "admin", "billing"])
   end

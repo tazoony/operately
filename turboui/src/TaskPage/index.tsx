@@ -92,6 +92,7 @@ function useTaskPageState(props: TaskPage.Props): TaskPage.ContentState {
     onRemoveReaction: props.onRemoveReaction,
     timelineFilters: props.timelineFilters,
     formattedTimePreferences: props.formattedTimePreferences,
+    pluginSidebar: props.pluginSidebar,
   };
 
   if (props.variant === "template") {

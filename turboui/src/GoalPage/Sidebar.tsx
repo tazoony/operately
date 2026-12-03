@@ -44,6 +44,7 @@ export function Sidebar(props: GoalPage.State) {
       <Champion {...props} />
       <Reviewer {...props} />
       {!props.preview && <Privacy {...props} />}
+      {props.pluginSidebar}
       {!props.preview && <Actions {...props} />}
     </div>
   );
